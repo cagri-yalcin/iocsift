@@ -150,7 +150,7 @@ mypy && ruff check src tests scripts
 python scripts/benchmark.py
 ```
 
-CI runs on Ubuntu, Windows and macOS with Python 3.10 and 3.13, plus types,
+CI runs on Ubuntu and Windows with Python 3.10 and 3.13, plus types,
 lint, the 20,000-line benchmark, and a [LeakHound](https://github.com/cagri-yalcin/leakhound)
 scan of the full git history.
 
