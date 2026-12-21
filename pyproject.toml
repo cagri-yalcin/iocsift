@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iocsift"
+version = "0.1.0"
+description = "Extract indicators of compromise (IPs, domains, URLs, hashes, CVEs) from threat reports, logs and e-mails. Understands defanged text; STIX 2.1, JSON and CSV output. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "İbrahim Çağrı Yalçın" }]
+keywords = ["security", "threat-intelligence", "ioc", "stix", "cti", "dfir"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=4.1", "mypy>=1.9", "ruff>=0.3"]
+
+[project.scripts]
+iocsift = "iocsift.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cagri-yalcin/iocsift"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+iocsift = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = ["RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+# Regular expressions are clearer on one line each.
+"src/iocsift/extract.py" = ["E501"]
+# Test tables keep one case per line.
+"tests/*" = ["E501"]
+"scripts/benchmark.py" = ["E501"]
